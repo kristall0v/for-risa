@@ -163,7 +163,7 @@ body{
   font-family: var(--font-head);
   font-size: 1.5rem;
   z-index: 2;
-  transition: transform .6s .1s ease;
+  transition: transform .55s .6s ease;
 }
 .env-front{
   position: absolute; inset: 0;
@@ -180,15 +180,16 @@ body{
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   z-index: 6;
-  transition: transform .6s ease, z-index 0s .6s;
+  transition: transform .6s ease;
 }
 
 .envelope.open .env-flap{
   transform: rotateX(180deg);
-  z-index: 3;
+  z-index: 2;
 }
 .envelope.open .env-letter{
   transform: translateY(-82%) scale(1.03);
+  z-index: 4;
 }
 
 /* ---------- buttons ---------- */
@@ -228,16 +229,20 @@ body{
 /* ---------- big 6 ---------- */
 .big6-wrap{
   position: relative;
-  width: min(70vw, 230px);
+  width: min(80vw, 280px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
+  overflow: visible;
 }
 .big6{
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(6rem, 30vw, 9rem);
-  line-height: 1;
+  font-size: clamp(5.5rem, 28vw, 8.5rem);
+  line-height: 1.05;
+  width: 100%;
+  text-align: center;
+  display: block;
   background: linear-gradient(180deg, #cfeaff, var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
@@ -247,7 +252,7 @@ body{
   position: absolute; inset: 0;
   border: 1px dashed var(--line);
   border-radius: 50%;
-  animation: spin 14s linear infinite;
+  animation: spin .9s linear infinite;
 }
 .orbit-dot{
   position: absolute;
@@ -336,6 +341,7 @@ body{
 .reason .txt span{ color: var(--muted); }
 .reason.done{ border-color: var(--accent); }
 .reason.done .num{ color: var(--accent-strong); }
+.note{ font-size: .92rem; margin-top: 2px; }
 
 /* ---------- final ---------- */
 .final-title{ margin-top: 6px; }
@@ -369,19 +375,30 @@ body{
 /* ---------- shooting star ---------- */
 .shooting{
   position: absolute;
-  width: 4px; height: 4px;
+  top: 16%; left: 0;
+  width: 150px; height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9));
+  transform: rotate(-28deg);
+  opacity: 0;
+  animation: shoot 5.5s 1s ease-in infinite;
+  z-index: 4;
+  pointer-events: none;
+}
+.shooting::after{
+  content: "";
+  position: absolute;
+  right: -4px; top: -4px;
+  width: 11px; height: 11px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 10px 2px rgba(255,255,255,.6);
-  top: 14%; left: 8%;
-  opacity: 0;
-  animation: shoot 4.5s 1.2s ease-in-out infinite;
+  box-shadow: 0 0 14px 4px rgba(255,255,255,.9);
 }
 @keyframes shoot{
-  0%{ opacity:0; transform: translate(0,0) rotate(-35deg) scale(.4); }
-  8%{ opacity:1; }
-  30%{ opacity:0; transform: translate(46vw, 18vh) rotate(-35deg) scale(1); }
-  100%{ opacity:0; transform: translate(46vw, 18vh) rotate(-35deg) scale(1); }
+  0%{ opacity:0; transform: translate(-25vw,0) rotate(-28deg); }
+  6%{ opacity:1; }
+  28%{ opacity:0; transform: translate(120vw,-28vh) rotate(-28deg); }
+  100%{ opacity:0; transform: translate(120vw,-28vh) rotate(-28deg); }
 }
 
 /* ---------- reduced motion ---------- */
