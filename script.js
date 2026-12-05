@@ -272,17 +272,30 @@ function sizeFx() {
 window.addEventListener("resize", sizeFx);
 
 function burst(x, y) {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 80; i++) {
     const a = Math.random() * Math.PI * 2;
-    const sp = Math.random() * 4 + 1.5;
+    const sp = Math.random() * 5 + 2;
     particles.push({
       x, y,
       vx: Math.cos(a) * sp,
       vy: Math.sin(a) * sp,
       life: 1,
-      decay: Math.random() * 0.015 + 0.008,
-      r: Math.random() * 2.2 + 1,
+      decay: Math.random() * 0.012 + 0.006,
+      r: Math.random() * 2.4 + 1,
       color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)]
+    });
+  }
+  const ringR = Math.random() * 3 + 3;
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * ringR,
+      vy: Math.sin(a) * ringR,
+      life: 1,
+      decay: 0.012,
+      r: 1.8,
+      color: FX_COLORS[i % FX_COLORS.length]
     });
   }
 }
@@ -307,8 +320,8 @@ function stepFx() {
 }
 function launchFx() {
   if (!fxRunning) { sizeFx(); fxRunning = true; requestAnimationFrame(stepFx); }
-  for (let i = 0; i < 3; i++) {
-    setTimeout(() => burst(Math.random() * fx.width, Math.random() * fx.height * 0.6), i * 450);
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => burst(Math.random() * fx.width, Math.random() * fx.height * 0.7), i * 350);
   }
 }
 document.getElementById("fxBtn").addEventListener("click", launchFx);

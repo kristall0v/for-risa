@@ -97,11 +97,13 @@ body{
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   animation: rise .6s ease both;
   max-height: 100%;
   overflow-y: auto;
+  scrollbar-width: none;
 }
+.step::-webkit-scrollbar{ display: none; }
 .step[hidden]{ display: none; }
 @keyframes rise{
   from{ opacity:0; transform: translateY(16px); }
@@ -136,24 +138,26 @@ body{
 
 /* ---------- envelope ---------- */
 .envelope-wrap{
-  perspective: 900px;
   width: min(82vw, 300px);
 }
 .envelope{
   position: relative;
   width: 100%;
   aspect-ratio: 4/3;
-  transform-style: preserve-3d;
+  perspective: 620px;
   margin: 6px auto;
 }
-.env-back{
+.env-body{
   position: absolute; inset: 0;
-  background: linear-gradient(160deg, var(--accent-strong), #2b4fbf);
-  border-radius: var(--radius);
+  background: linear-gradient(180deg, #8fc8ff, #3a6be8);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(58,107,232,.35);
+  border: 1px solid rgba(255,255,255,.16);
+  z-index: 3;
 }
 .env-letter{
   position: absolute;
-  left: 9%; right: 9%; top: 14%; bottom: 14%;
+  left: 8%; right: 8%; top: 15%; bottom: 15%;
   background: var(--paper);
   color: var(--bg);
   border-radius: 8px;
@@ -163,33 +167,25 @@ body{
   font-family: var(--font-head);
   font-size: 1.5rem;
   z-index: 2;
-  transition: transform .55s .6s ease;
-}
-.env-front{
-  position: absolute; inset: 0;
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(170deg, var(--accent), var(--accent-strong));
-  border-radius: var(--radius);
-  z-index: 5;
+  transition: transform .5s .55s ease;
 }
 .env-flap{
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 55%;
-  background: linear-gradient(180deg, #9cdcff, var(--accent-strong));
+  height: 52%;
+  background: linear-gradient(180deg, #a6d4ff, #5f9ef2);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
-  z-index: 6;
-  transition: transform .6s ease;
+  z-index: 4;
+  transition: transform .6s ease, z-index 0s .6s;
 }
 
 .envelope.open .env-flap{
   transform: rotateX(180deg);
-  z-index: 2;
+  z-index: 1;
 }
 .envelope.open .env-letter{
-  transform: translateY(-82%) scale(1.03);
-  z-index: 4;
+  transform: translateY(-78%) scale(1.03);
 }
 
 /* ---------- buttons ---------- */
@@ -253,7 +249,7 @@ body{
   position: absolute; inset: 0;
   border: 1px dashed var(--line);
   border-radius: 50%;
-  animation: spin 2.2s linear infinite;
+  animation: spin 2.6s linear infinite;
 }
 .orbit-dot{
   position: absolute;
@@ -362,12 +358,12 @@ body{
 .days-num{ color: var(--ink); }
 
 .heart-btn{
-  width: 72px; height: 72px;
+  width: 60px; height: 60px;
   border: none;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent-strong));
   color: #06102b;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -415,10 +411,9 @@ body{
 .shooting{
   position: absolute;
   top: 46%; left: 0;
-  width: 150px; height: 3px;
+  width: 170px; height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9));
-  transform: rotate(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95));
   opacity: 0;
   animation: shoot 5.5s 1s ease-in infinite;
   z-index: 4;
@@ -434,10 +429,10 @@ body{
   box-shadow: 0 0 14px 4px rgba(255,255,255,.9);
 }
 @keyframes shoot{
-  0%{ opacity:0; transform: translate(-25vw,0) rotate(-22deg); }
+  0%{ opacity:0; transform: translate(-25vw,0); }
   6%{ opacity:1; }
-  30%{ opacity:0; transform: translate(120vw,4vh) rotate(-22deg); }
-  100%{ opacity:0; transform: translate(120vw,4vh) rotate(-22deg); }
+  30%{ opacity:0; transform: translate(130vw,0); }
+  100%{ opacity:0; transform: translate(130vw,0); }
 }
 
 /* ---------- reduced motion ---------- */
