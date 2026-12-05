@@ -269,6 +269,7 @@ function sizeFx() {
   fx.width = fx.offsetWidth;
   fx.height = fx.offsetHeight;
 }
+sizeFx();
 window.addEventListener("resize", sizeFx);
 
 function burst(x, y) {
