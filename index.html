@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Полгода · для Риса</title>
+<meta name="description" content="Маленькая звёздная открытка на полгода нашей любви.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a" aria-hidden="true"></div>
+  <div class="nebula nebula-b" aria-hidden="true"></div>
+
+  <nav class="progress" id="progress" aria-label="Шаги" hidden>
+    <span class="dot" data-step="0"></span>
+    <span class="dot" data-step="1"></span>
+    <span class="dot" data-step="2"></span>
+    <span class="dot" data-step="3"></span>
+    <span class="dot" data-step="4"></span>
+  </nav>
+
+  <main id="scene">
+
+    <section id="step-intro" class="step">
+      <p class="eyebrow">одна маленькая галактика</p>
+      <h1 class="title intro-title">полгода <span class="accent">нас</span></h1>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-letter"><span>Для Риса</span></div>
+          <div class="env-flap"></div>
+          <div class="env-front"></div>
+        </div>
+      </div>
+
+      <button class="btn primary" id="openBtn">Открыть конверт</button>
+      <button class="btn ghost" id="skipBtn" hidden>Открыть сразу</button>
+    </section>
+
+    <section id="step-1" class="step" hidden>
+      <div class="shooting" aria-hidden="true"></div>
+      <h2 class="title"><span class="accent">Привет, Риса…</span></h2>
+      <p class="body">
+        Сегодня у нас полугодие. Полгода твоей улыбки, твоих сообщений,
+        твоего «смотри, какой закат» по вечерам. И я всё ещё чуть-чуть
+        влюбляюсь в тебя заново каждый день.
+      </p>
+      <button class="btn primary next" data-to="step-2">Дальше</button>
+    </section>
+
+    <section id="step-2" class="step" hidden>
+      <div class="big6-wrap">
+        <span class="big6" id="big6">0</span>
+        <div class="orbit" aria-hidden="true"><span class="orbit-dot"></span></div>
+      </div>
+      <p class="body">
+        полгода — шесть месяцев,<br>но на самом деле уже — бесконечность.
+      </p>
+      <button class="btn primary next" data-to="step-3">Дальше</button>
+    </section>
+
+    <section id="step-3" class="step" hidden>
+      <h2 class="title small">собери созвездие нашего сердца</h2>
+      <p class="body dim">Нажимай на звёзды по порядку, как на небе.</p>
+      <div class="constellation" id="constellation"></div>
+      <p class="hint" id="constHint" role="status">Звёзд зажжено: 0 из 6</p>
+      <button class="btn primary next" id="constNext" data-to="step-4" disabled>Дальше</button>
+    </section>
+
+    <section id="step-4" class="step" hidden>
+      <h2 class="title small">шесть причин, почему ты</h2>
+      <ul class="reasons" id="reasons"></ul>
+      <button class="btn primary next" data-to="step-5">Дальше</button>
+    </section>
+
+    <section id="step-5" class="step" hidden>
+      <h2 class="title final-title"><span class="accent">Люблю тебя, Риса</span></h2>
+      <p class="days">мы вместе уже <span class="days-num" id="daysNum">—</span> дней</p>
+      <p class="body">
+        Полгода — это только начало. Впереди у нас целая галактика,
+        и я хочу пройти её с тобой, звезда за звездой.
+      </p>
+      <div class="hearts" id="hearts" aria-hidden="true"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
