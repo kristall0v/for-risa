@@ -14,6 +14,7 @@
 
 <div class="stage">
   <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="nebula nebula-a" aria-hidden="true"></div>
   <div class="nebula nebula-b" aria-hidden="true"></div>
   <div class="shooting" id="shooting" aria-hidden="true" hidden></div>
@@ -29,8 +30,8 @@
   <main id="scene">
 
     <section id="step-intro" class="step">
-      <p class="eyebrow">просто открытка для тебя</p>
-      <h1 class="title intro-title">полгода <span class="accent">нас</span></h1>
+      <p class="eyebrow">Просто открытка для тебя</p>
+      <h1 class="title intro-title">Полгода <span class="accent">нас</span></h1>
 
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope" id="envelope">
@@ -61,35 +62,35 @@
         <div class="orbit" aria-hidden="true"><span class="orbit-dot"></span></div>
       </div>
       <p class="body">
-        шесть месяцев с тобой. Вроде и не так много,
+        Шесть месяцев с тобой. Вроде и не так много,
         <br>а я уже не помню, как было без тебя.
       </p>
       <button class="btn primary next" data-to="step-3">Дальше</button>
     </section>
 
     <section id="step-3" class="step" hidden>
-      <h2 class="title small">собери созвездие нашего сердца</h2>
-      <p class="body dim">Нажимай на звёзды по порядку, как на небе.</p>
+      <p class="body">Нажимай на звёзды по порядку, как на небе.</p>
       <div class="constellation" id="constellation"></div>
-      <p class="hint" id="constHint" role="status">Звёзд зажжено: 0 из 6</p>
+      <p class="hint" id="constHint" role="status">Звёзд зажжено: 0 из 8</p>
       <button class="btn primary next" id="constNext" data-to="step-4" disabled>Дальше</button>
     </section>
 
     <section id="step-4" class="step" hidden>
-      <h2 class="title small">шесть причин, почему ты</h2>
+      <h2 class="title small">Шесть причин, почему ты</h2>
       <ul class="reasons" id="reasons"></ul>
-      <p class="body dim note">но, честно, никакие причины не нужны —<br>я просто хочу тебя любить</p>
+      <p class="body dim note">Но, честно, никакие причины не нужны —<br>я просто хочу тебя любить</p>
       <button class="btn primary next" data-to="step-5">Дальше</button>
     </section>
 
     <section id="step-5" class="step" hidden>
       <h2 class="title final-title"><span class="accent">Люблю тебя, Риса</span></h2>
-      <p class="days">мы вместе уже <span class="days-num" id="daysNum">—</span> дней</p>
+      <p class="days">Мы вместе уже <span class="days-num" id="daysNum">—</span> <span id="daysWord"></span></p>
       <p class="body">
         Полгода — это только начало. Я хочу, чтобы у нас было много
         таких же месяцев и ещё больше всего, что будет потом.
         Спасибо, что ты есть.
       </p>
+      <button class="heart-btn" id="fxBtn" aria-label="Фейерверк">♥</button>
       <div class="hearts" id="hearts" aria-hidden="true"></div>
     </section>
 

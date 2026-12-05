@@ -175,7 +175,7 @@ body{
 .env-flap{
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 50%;
+  height: 55%;
   background: linear-gradient(180deg, #9cdcff, var(--accent-strong));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
@@ -243,6 +243,7 @@ body{
   width: 100%;
   text-align: center;
   display: block;
+  transform: translateX(-0.05em);
   background: linear-gradient(180deg, #cfeaff, var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
@@ -252,7 +253,7 @@ body{
   position: absolute; inset: 0;
   border: 1px dashed var(--line);
   border-radius: 50%;
-  animation: spin .9s linear infinite;
+  animation: spin 2.2s linear infinite;
 }
 .orbit-dot{
   position: absolute;
@@ -294,6 +295,14 @@ body{
   transition: stroke-dashoffset .8s ease;
 }
 .constellation.done .const-line{ stroke-dashoffset: 0; }
+.constellation.done svg{
+  animation: conPulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes conPulse{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.045); }
+}
 .hint{
   color: var(--muted);
   font-size: .92rem;
@@ -352,6 +361,36 @@ body{
 }
 .days-num{ color: var(--ink); }
 
+.heart-btn{
+  width: 72px; height: 72px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent-strong));
+  color: #06102b;
+  font-size: 1.8rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(74,123,255,.45);
+  animation: heartPulse 2s ease-in-out infinite;
+}
+.heart-btn:hover{ transform: scale(1.08); }
+.heart-btn:active{ transform: scale(.96); }
+.heart-btn:focus-visible{ outline: 3px solid var(--accent); outline-offset: 3px; }
+@keyframes heartPulse{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.12); }
+}
+
+#fx{
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
 .hearts{
   position: fixed;
   inset: 0;
@@ -375,11 +414,11 @@ body{
 /* ---------- shooting star ---------- */
 .shooting{
   position: absolute;
-  top: 16%; left: 0;
+  top: 46%; left: 0;
   width: 150px; height: 3px;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.9));
-  transform: rotate(-28deg);
+  transform: rotate(-22deg);
   opacity: 0;
   animation: shoot 5.5s 1s ease-in infinite;
   z-index: 4;
@@ -395,14 +434,14 @@ body{
   box-shadow: 0 0 14px 4px rgba(255,255,255,.9);
 }
 @keyframes shoot{
-  0%{ opacity:0; transform: translate(-25vw,0) rotate(-28deg); }
+  0%{ opacity:0; transform: translate(-25vw,0) rotate(-22deg); }
   6%{ opacity:1; }
-  28%{ opacity:0; transform: translate(120vw,-28vh) rotate(-28deg); }
-  100%{ opacity:0; transform: translate(120vw,-28vh) rotate(-28deg); }
+  30%{ opacity:0; transform: translate(120vw,4vh) rotate(-22deg); }
+  100%{ opacity:0; transform: translate(120vw,4vh) rotate(-22deg); }
 }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
-  .step, .shooting, .orbit, .heart{ animation: none !important; }
+  .step, .shooting, .orbit, .heart, .heart-btn, .constellation.done svg{ animation: none !important; }
   .envelope .env-flap, .envelope .env-letter{ transition: none; }
 }

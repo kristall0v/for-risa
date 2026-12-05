@@ -5,13 +5,20 @@ const DAY = 86400000;
 const daysTogether = Math.floor((Date.now() - RELATIONSHIP_START.getTime()) / DAY) + 1;
 
 const REASONS = [
-  "за твой смех — он ещё долго звучит у меня в голове после звонка",
-  "за то, что с тобой даже плохой день становится терпимым",
-  "за то, как ты умеешь слушать — и я рядом с тобой учусь говорить",
-  "за наши глупые шутки, которые понимаем только мы двое",
-  "за то, что ты без всяких причин делаешь меня лучше",
-  "за то, что ты — это ты, такой больше нет"
+  "За твой смех — он ещё долго звучит у меня в голове после звонка",
+  "За то, что с тобой даже плохой день становится терпимым",
+  "За то, как ты умеешь слушать — и я рядом с тобой учусь говорить",
+  "За наши глупые шутки, которые понимаем только мы двое",
+  "За то, что ты без всяких причин делаешь меня лучше",
+  "За то, что ты — это ты, такой больше нет"
 ];
+
+function dayWord(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return "день";
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "дня";
+  return "дней";
+}
 
 const STEPS = ["step-1", "step-2", "step-3", "step-4", "step-5"];
 const DOT_MAP = { "step-1": 0, "step-2": 1, "step-3": 2, "step-4": 3, "step-5": 4 };
@@ -100,7 +107,7 @@ function countUpSix() {
   if (sixCounted) return;
   sixCounted = true;
   const start = performance.now();
-  const dur = 1100;
+  const dur = 2600;
   const tick = (now) => {
     const p = Math.min((now - start) / dur, 1);
     big6.textContent = Math.round(p * 6);
@@ -180,6 +187,8 @@ function resetConstellation() {
   };
   const finish = () => {
     done = true;
+    if (path[path.length - 1] !== path[0]) path.push(path[0]);
+    drawLine();
     constBox.classList.add("done");
     constNext.disabled = false;
     constHint.textContent = "Сердце собрано!";
@@ -188,12 +197,7 @@ function resetConstellation() {
   const fire = (i) => {
     if (done) return;
     if (visited[i]) {
-      // замкнуть петлю: клик на первую звезду, когда остальные расставлены
-      if (i === start && path.length === N - 1) {
-        path.push(i);
-        drawLine();
-        finish();
-      }
+      if (i === start && path.length === N - 1) finish();
       return;
     }
     if (path.length > 0 && !neighbors(path[path.length - 1]).includes(i)) return;
@@ -237,6 +241,7 @@ REASONS.forEach((text, i) => {
 
 /* ---------- final ---------- */
 document.getElementById("daysNum").textContent = daysTogether;
+document.getElementById("daysWord").textContent = dayWord(daysTogether);
 const heartsBox = document.getElementById("hearts");
 let heartsSpawned = false;
 function spawnHearts() {
@@ -252,3 +257,58 @@ function spawnHearts() {
     heartsBox.appendChild(h);
   }
 }
+
+/* ---------- fireworks ---------- */
+const fx = document.getElementById("fx");
+const fxCtx = fx.getContext("2d");
+const FX_COLORS = ["#7fd4ff", "#4a7bff", "#bfe9ff", "#ffffff", "#9ec8ff"];
+let particles = [];
+let fxRunning = false;
+
+function sizeFx() {
+  fx.width = fx.offsetWidth;
+  fx.height = fx.offsetHeight;
+}
+window.addEventListener("resize", sizeFx);
+
+function burst(x, y) {
+  for (let i = 0; i < 60; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = Math.random() * 4 + 1.5;
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      life: 1,
+      decay: Math.random() * 0.015 + 0.008,
+      r: Math.random() * 2.2 + 1,
+      color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)]
+    });
+  }
+}
+function stepFx() {
+  fxCtx.clearRect(0, 0, fx.width, fx.height);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy;
+    p.vy += 0.05;
+    p.vx *= 0.985; p.vy *= 0.985;
+    p.life -= p.decay;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    fxCtx.globalAlpha = Math.max(0, p.life);
+    fxCtx.beginPath();
+    fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    fxCtx.fillStyle = p.color;
+    fxCtx.fill();
+  }
+  fxCtx.globalAlpha = 1;
+  if (particles.length) requestAnimationFrame(stepFx);
+  else { fxRunning = false; fxCtx.clearRect(0, 0, fx.width, fx.height); }
+}
+function launchFx() {
+  if (!fxRunning) { sizeFx(); fxRunning = true; requestAnimationFrame(stepFx); }
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => burst(Math.random() * fx.width, Math.random() * fx.height * 0.6), i * 450);
+  }
+}
+document.getElementById("fxBtn").addEventListener("click", launchFx);
