@@ -324,4 +324,15 @@ function launchFx() {
     setTimeout(() => burst(Math.random() * fx.width, Math.random() * fx.height * 0.7), i * 350);
   }
 }
-document.getElementById("fxBtn").addEventListener("click", launchFx);
+let lastFx = 0;
+function fxTrigger() {
+  const now = Date.now();
+  if (now - lastFx < 400) return;
+  lastFx = now;
+  launchFx();
+}
+const fxBtn = document.getElementById("fxBtn");
+fxBtn.addEventListener("pointerdown", fxTrigger);
+fxBtn.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fxTrigger(); }
+});

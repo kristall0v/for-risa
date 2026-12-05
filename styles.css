@@ -124,6 +124,14 @@ body{
 .title .accent{ color: var(--accent); }
 .title.small{ font-size: clamp(1.7rem, 6.5vw, 2.5rem); }
 .intro-title{ margin-bottom: 4px; }
+#step-intro .eyebrow,
+#step-intro .intro-title{
+  transition: opacity .25s ease;
+}
+#step-intro:has(.envelope.open) .eyebrow,
+#step-intro:has(.envelope.open) .intro-title{
+  opacity: 0;
+}
 
 .body{
   font-size: clamp(.98rem, 3.8vw, 1.12rem);
@@ -289,13 +297,9 @@ body{
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   padding: 0 2px;
-  max-height: 36vh;
-  overflow-y: auto;
-  scrollbar-width: none;
 }
-.reasons::-webkit-scrollbar{ display: none; }
 .reason{
   width: 100%;
   text-align: left;
@@ -303,13 +307,13 @@ body{
   color: var(--ink);
   background: rgba(11,18,48,.55);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 16px;
-  min-height: 48px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 44px;
   cursor: pointer;
   touch-action: manipulation;
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: center;
   transition: background .2s, border-color .2s;
 }
@@ -353,15 +357,10 @@ body{
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 8px 30px rgba(74,123,255,.45);
-  animation: heartPulse 2s ease-in-out infinite;
 }
 .heart-btn:hover{ transform: scale(1.08); }
-.heart-btn:active{ transform: scale(.96); }
+.heart-btn:active{ transform: scale(.94); }
 .heart-btn:focus-visible{ outline: 3px solid var(--accent); outline-offset: 3px; }
-@keyframes heartPulse{
-  0%, 100%{ transform: scale(1); }
-  50%{ transform: scale(1.12); }
-}
 
 #fx{
   position: absolute;
