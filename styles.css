@@ -99,11 +99,8 @@ body{
   align-items: center;
   gap: 16px;
   animation: rise .6s ease both;
-  max-height: 100%;
-  overflow-y: auto;
-  scrollbar-width: none;
+  padding-bottom: 8px;
 }
-.step::-webkit-scrollbar{ display: none; }
 .step[hidden]{ display: none; }
 @keyframes rise{
   from{ opacity:0; transform: translateY(16px); }
@@ -143,49 +140,29 @@ body{
 .envelope{
   position: relative;
   width: 100%;
-  aspect-ratio: 4/3;
-  perspective: 620px;
   margin: 6px auto;
+  filter: drop-shadow(0 12px 22px rgba(58,107,232,.30));
 }
-.env-body{
-  position: absolute; inset: 0;
-  background: linear-gradient(180deg, #8fc8ff, #3a6be8);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px rgba(58,107,232,.35);
-  border: 1px solid rgba(255,255,255,.16);
-  z-index: 3;
+.envelope svg{
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .env-letter{
-  position: absolute;
-  left: 8%; right: 8%; top: 15%; bottom: 15%;
-  background: var(--paper);
-  color: var(--bg);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-head);
-  font-size: 1.5rem;
-  z-index: 2;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
   transition: transform .5s .55s ease;
 }
 .env-flap{
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 52%;
-  background: linear-gradient(180deg, #a6d4ff, #5f9ef2);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  z-index: 4;
-  transition: transform .6s ease, z-index 0s .6s;
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform .6s ease;
 }
-
 .envelope.open .env-flap{
-  transform: rotateX(180deg);
-  z-index: 1;
+  transform: rotateX(178deg);
 }
 .envelope.open .env-letter{
-  transform: translateY(-78%) scale(1.03);
+  transform: translateY(-72px);
 }
 
 /* ---------- buttons ---------- */
@@ -198,6 +175,7 @@ body{
   padding: 14px 30px;
   min-height: 48px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform .15s ease, opacity .2s, box-shadow .2s;
 }
 .btn.primary{
@@ -313,7 +291,11 @@ body{
   flex-direction: column;
   gap: 10px;
   padding: 0 2px;
+  max-height: 36vh;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
+.reasons::-webkit-scrollbar{ display: none; }
 .reason{
   width: 100%;
   text-align: left;
@@ -325,6 +307,7 @@ body{
   padding: 12px 16px;
   min-height: 48px;
   cursor: pointer;
+  touch-action: manipulation;
   display: flex;
   gap: 14px;
   align-items: center;
@@ -368,6 +351,7 @@ body{
   display: grid;
   place-items: center;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 8px 30px rgba(74,123,255,.45);
   animation: heartPulse 2s ease-in-out infinite;
 }

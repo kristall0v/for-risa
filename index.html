@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Полгода · для Риса</title>
+<title>Для Рисы</title>
 <meta name="description" content="Маленькая звёздная открытка на полгода нашей любви.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,9 +36,22 @@
 
       <div class="envelope-wrap" id="envelopeWrap">
         <div class="envelope" id="envelope">
-          <div class="env-body"></div>
-          <div class="env-letter"><span>Для Рисы</span></div>
-          <div class="env-flap"></div>
+          <svg viewBox="0 0 200 150" role="img" aria-label="Конверт для Рисы">
+            <defs>
+              <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#a6d5ff"/>
+                <stop offset="1" stop-color="#3f6ef2"/>
+              </linearGradient>
+            </defs>
+            <g class="env-letter">
+              <rect x="34" y="24" width="132" height="90" rx="8" fill="#eef4ff"/>
+              <text x="100" y="68" text-anchor="middle" font-family="Caveat, cursive" font-size="27" fill="#06102b">Для Рисы</text>
+            </g>
+            <path class="env-body" d="M4 6 L196 6 L196 138 Q196 146 188 146 L12 146 Q4 146 4 138 Z" fill="url(#envGrad)"/>
+            <g class="env-flap">
+              <path d="M4 6 L196 6 L100 80 Z" fill="url(#envGrad)" stroke="#e8f6ff" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+          </svg>
         </div>
       </div>
 
