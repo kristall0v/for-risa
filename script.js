@@ -10,7 +10,7 @@ const REASONS = [
   "за то, как ты умеешь слушать — и я рядом с тобой учусь говорить",
   "за наши глупые шутки, которые понимаем только мы двое",
   "за то, что ты без всяких причин делаешь меня лучше",
-  "за то, что ты — это ты. Такой больше нет"
+  "за то, что ты — это ты, такой больше нет"
 ];
 
 const STEPS = ["step-1", "step-2", "step-3", "step-4", "step-5"];
@@ -64,10 +64,12 @@ if (reduceMotion) {
 
 /* ---------- step navigation ---------- */
 const progress = document.getElementById("progress");
+const shooting = document.getElementById("shooting");
 function go(stepId) {
   document.querySelectorAll(".step").forEach((s) => (s.hidden = true));
   document.getElementById(stepId).hidden = false;
   progress.hidden = false;
+  shooting.hidden = stepId !== "step-1";
   document.querySelectorAll(".dot").forEach((d) => {
     d.classList.toggle("on", d.dataset.step === String(DOT_MAP[stepId]));
   });
@@ -112,7 +114,6 @@ const constBox = document.getElementById("constellation");
 const constHint = document.getElementById("constHint");
 const constNext = document.getElementById("constNext");
 const N = 8;
-let litCount = 0;
 let constReady = false;
 
 function heartPoints(n) {
@@ -167,28 +168,49 @@ function resetConstellation() {
   const { svg, points } = buildConstellation();
   const line = svg.querySelector(".const-line");
   const starsEl = svg.querySelectorAll(".const-star");
-  const outline = [0, 1, 2, 3, 4, 5, 6, 7];
-  let next = 0;
+  const visited = new Array(N).fill(false);
+  const path = [];
+  let start = -1;
+  let done = false;
 
-  const activate = () => {
-    const i = outline[next];
-    starsEl[i].classList.add("lit");
-    litCount++;
-    const drawn = outline.slice(0, litCount).map((k) => points[k].map((v) => v.toFixed(1)).join(","));
-    line.setAttribute("points", drawn.join(" "));
-    constHint.textContent = `Звёзд зажжено: ${litCount} из ${N}`;
-    next++;
-    if (litCount === N) {
-      constBox.classList.add("done");
-      constNext.disabled = false;
+  const neighbors = (i) => [(i + 1) % N, (i - 1 + N) % N];
+  const drawLine = () => {
+    const pts = path.map((k) => points[k].map((v) => v.toFixed(1)).join(","));
+    line.setAttribute("points", pts.join(" "));
+  };
+  const finish = () => {
+    done = true;
+    constBox.classList.add("done");
+    constNext.disabled = false;
+    constHint.textContent = "Сердце собрано!";
+  };
+
+  const fire = (i) => {
+    if (done) return;
+    if (visited[i]) {
+      // замкнуть петлю: клик на первую звезду, когда остальные расставлены
+      if (i === start && path.length === N - 1) {
+        path.push(i);
+        drawLine();
+        finish();
+      }
+      return;
     }
+    if (path.length > 0 && !neighbors(path[path.length - 1]).includes(i)) return;
+    visited[i] = true;
+    if (path.length === 0) start = i;
+    path.push(i);
+    starsEl[i].classList.add("lit");
+    drawLine();
+    constHint.textContent = `Звёзд зажжено: ${path.length} из ${N}`;
+    if (path.length === N) finish();
   };
 
   starsEl.forEach((el, i) => {
-    const fire = () => { if (i === outline[next]) activate(); };
-    el.addEventListener("click", fire);
+    const click = () => fire(i);
+    el.addEventListener("click", click);
     el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fire(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); click(); }
     });
   });
   constReady = true;
