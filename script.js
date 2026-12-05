@@ -72,6 +72,15 @@ if (reduceMotion) {
 /* ---------- step navigation ---------- */
 const progress = document.getElementById("progress");
 const shooting = document.getElementById("shooting");
+
+const STAR_SPEED = 2200;
+function setStarSpeed() {
+  const w = window.innerWidth;
+  const dur = (1.55 * w) / (0.24 * STAR_SPEED);
+  shooting.style.animationDuration = dur.toFixed(2) + "s";
+}
+setStarSpeed();
+window.addEventListener("resize", setStarSpeed);
 function go(stepId) {
   document.querySelectorAll(".step").forEach((s) => (s.hidden = true));
   document.getElementById(stepId).hidden = false;
@@ -321,6 +330,7 @@ function stepFx() {
 }
 function launchFx() {
   if (!fxRunning) { sizeFx(); fxRunning = true; requestAnimationFrame(stepFx); }
+  burst(fx.width * 0.5, fx.height * 0.72);
   for (let i = 0; i < 5; i++) {
     setTimeout(() => burst(Math.random() * fx.width, Math.random() * fx.height * 0.7), i * 350);
   }
@@ -334,6 +344,8 @@ function fxTrigger() {
 }
 const fxBtn = document.getElementById("fxBtn");
 fxBtn.addEventListener("pointerdown", fxTrigger);
+fxBtn.addEventListener("touchstart", (e) => { e.preventDefault(); fxTrigger(); }, { passive: false });
+fxBtn.addEventListener("click", fxTrigger);
 fxBtn.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fxTrigger(); }
 });

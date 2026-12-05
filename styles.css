@@ -170,9 +170,6 @@ body{
 .envelope.open .env-flap{
   transform: rotateX(178deg);
 }
-.envelope.open .env-letter{
-  transform: translateY(-72px);
-}
 
 /* ---------- buttons ---------- */
 .btn{
